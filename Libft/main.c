@@ -1,26 +1,29 @@
-#include "libft.h"
 #include <stdio.h>
+#include "libft.h"
 
 int main (void)
 {
-    int result = ft_isalpha (67);
-    if (result)
+    int resultAlpha = ft_isalpha (70);
+    switch (resultAlpha)
     {
-        printf ("\n\n\nAlfabede!\n\n\n");
+    case 1:
+        printf ("Alfabede!\n\n");
+        break;
+    
+    default:
+        printf ("Alfabede degil!");
+        break;
     }
-    else
+    int resultDigit = ft_isdigit (55);
+    switch (resultDigit)
     {
-        printf ("\n\n\nAlfabede degil!\n\n\n");
+    case 1:
+        printf ("Bu bir rakam!");
+        break;
+    
+    default:
+        printf ("Bu bir rakam degil!\n");
+        break;
     }
-    int digitRes = ft_isdigit (5);
-    if (digitRes)
-    {
-        printf ("\n\n\nBu bir rakam!\n\n\n");
-    }
-    else
-    {
-        printf ("\n\n\nBu bir rakam degil!\n\n\n");
-    }
-
     return (0);
 }
