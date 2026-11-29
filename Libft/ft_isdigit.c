@@ -1,9 +1,7 @@
+#include "libft.h"
 
-
-int ft_isdigit (void)
+int ft_isdigit (char a)
 {
-    int a = 3;
-
     if (a >= '0' && a <= '9')
     {
         return 1;

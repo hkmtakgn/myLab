@@ -1,3 +1,4 @@
+# Gerekli git komutları
 echo "# myLab" >> README.md
 git init
 git add README.md
