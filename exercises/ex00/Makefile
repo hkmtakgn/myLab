@@ -18,6 +18,13 @@ clean :
 fclean : clean
 	rm -f $(NAME)
 
-re : fclean all
+re : fclean all exec
+
+exec:run
+	./a.out
+
+run :
+	$(CC) $(CFLAGS) main.c -L. -lft
+
 
 .PHONY : clean fclean re all
