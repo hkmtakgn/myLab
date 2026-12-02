@@ -6,6 +6,7 @@ typedef struct s_kitap
 {
     char *kitap_adi;
     int sayfa_sayisi;
+    struct s_kitap *sonraki;
 } t_kitap;
 
 void sayfaArttir(t_kitap *kitap1)
@@ -31,5 +32,10 @@ int main (void)
     printf ("Kitap adi : %s | Sayfa sayisi : %d\n",kitap1.kitap_adi, kitap1.sayfa_sayisi);
     sayfaArttir(&kitap1);
     printf("Fonksiyondan sonra sayfa sayisi bilgisi : %d\n",kitap1.sayfa_sayisi);
+    t_kitap kitap2;
+    kitap2.kitap_adi = "Cunku Biz Karincayiz";
+    kitap2.sayfa_sayisi = 330;
+    kitap1.sonraki = &kitap2;
+    printf("Kitap2 adi : %s | Kitap2 sayfa sayisi : %d\n",kitap1.sonraki -> kitap_adi,kitap1.sonraki -> sayfa_sayisi);
     return (0);
 }
