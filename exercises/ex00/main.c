@@ -24,5 +24,9 @@ int main (void)
     int result = ft_lstsize(gezgin);
     printf("%d\n",result);
 
+    char name[] = "Hikmet";
+    char *res = ft_memset(name,65,sizeof(name));
+    printf("\n\n\nft_memset_result : %s\n\n\n",res);
+
     return (0);
 }

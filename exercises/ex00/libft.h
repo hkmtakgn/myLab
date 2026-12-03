@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   libft.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:54:55 by ha                #+#    #+#             */
-/*   Updated: 2026/12/03 11:27:24 by hakgun           ###   ########.fr       */
+/*   Updated: 2026/12/03 20:41:01 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,6 @@ int					ft_isdigit(int n);
 int					ft_isalnum(int n);
 int					ft_isascii(int n);
 int					ft_lstsize(t_list *list);
+void				*ft_memset(void *s,int a,size_t n);
 
 #endif
