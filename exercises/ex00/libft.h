@@ -6,7 +6,7 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:54:55 by ha                #+#    #+#             */
-/*   Updated: 2026/12/03 20:41:01 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/04 16:09:53 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ int					ft_isdigit(int n);
 int					ft_isalnum(int n);
 int					ft_isascii(int n);
 int					ft_lstsize(t_list *list);
-void				*ft_memset(void *s,int a,size_t n);
+void				*ft_memset(void *s, int a, size_t n);
+int					ft_isprint(int n);
 
 #endif

@@ -3,21 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstsize.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:10:31 by hakgun            #+#    #+#             */
-/*   Updated: 2026/12/03 11:14:20 by hakgun           ###   ########.fr       */
+/*   Updated: 2026/12/04 11:26:23 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_lstsize(t_list *gezgin)
+int	ft_lstsize(t_list *travlr)
 {
 	int count = 0;
-	while (gezgin != NULL)
+	while (travlr != NULL)
 	{
-		gezgin = gezgin->next;
+		travlr = travlr->next;
 		count++;
 	}
 	return (count);

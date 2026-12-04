@@ -28,5 +28,7 @@ int main (void)
     char *res = ft_memset(name,65,sizeof(name));
     printf("\n\n\nft_memset_result : %s\n\n\n",res);
 
+    printf("ft_isprint result : %d\n\n\n",ft_isprint(31));
+
     return (0);
 }
