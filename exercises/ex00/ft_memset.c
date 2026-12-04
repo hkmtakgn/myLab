@@ -12,17 +12,17 @@
 
 #include "libft.h"
 
-void *ft_memset (void *s,int c,size_t n)
+void	*ft_memset(void *s, int c, size_t n)
 {
-    unsigned char *h;
-    size_t i;
-    i = 0;
-    h = s;
-    while (i < n)
-    {
-        h[i] = c;
-        i++;
-    }
-    return s;
-    
+	unsigned char	*h;
+	size_t			i;
+
+	i = 0;
+	h = s;
+	while (i < n)
+	{
+		h[i] = c;
+		i++;
+	}
+	return (s);
 }
