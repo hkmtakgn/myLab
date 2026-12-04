@@ -35,5 +35,23 @@ int	main(void)
 	printf("\n\n\nft_memset_result : %s\n\n\n", res);
 	printf("ft_isprint result : %d\n\n\n", ft_isprint(31));
 	printf("strlen result : %zu\n\n\n", ft_strlen(fullName));
+	printf("bzero oncesi : %s\n",fullName);
+	ft_bzero(fullName,7);
+	size_t i;
+	i = 0;
+	printf("bzero sonrasi : ");
+	while (i < sizeof(fullName))
+	{
+		if(fullName[i] == '\0')
+		{
+			printf("\\0");
+		}
+		else
+		{
+			printf("%c",fullName[i]);
+		}
+		i++;
+	}
+	printf("\n");
 	return (0);
 }
