@@ -59,5 +59,6 @@ int	main(void)
 	printf("ft_memcpy result : %s\n\n\n",memcpyres);
 	char *comin = ft_memmove(firstname,lastname,3);
 	printf("ft_memmove result : %s\n\n\n",comin);
+	printf("ft_strlcpy result : %zu\n\n\n",ft_strlcpy(name,fullName,3));
 	return (0);
 }
