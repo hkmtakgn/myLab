@@ -61,5 +61,8 @@ int	main(void)
 	printf("ft_memmove result : %s\n\n\n",comin);
 	printf("ft_strlcpy result : %zu  | %s\n\n\n",ft_strlcpy(firstname,lastname,3),firstname);
 	printf("ft_strlcat result : %zu  | %s\n\n\n",ft_strlcat(firstname,"nasilsin?",9),firstname);
+	printf("ft_toupper result : %d\n\n\n",ft_toupper(99));
+	printf("ft_tolower result : %d\n\n\n",ft_tolower(67));
+	printf("ft_strchr result : %s\n\n\n",ft_strchr(firstname,97));
 	return (0);
 }
