@@ -6,7 +6,7 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:54:55 by ha                #+#    #+#             */
-/*   Updated: 2026/12/04 19:26:40 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/05 03:17:08 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ int					ft_lstsize(t_list *list);
 void				*ft_memset(void *s, int a, size_t n);
 int					ft_isprint(int n);
 size_t				ft_strlen(const char *s);
-void				ft_bzero(void *s,size_t n);
+void				ft_bzero(void *s, size_t n);
+void				*ft_memcpy(void *dest, const void *src, size_t n);
+void				*ft_memmove(void *dest, const void *src, size_t n);
 
 #endif

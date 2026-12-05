@@ -52,6 +52,12 @@ int	main(void)
 		}
 		i++;
 	}
-	printf("\n");
+	printf("\n\n\n");
+	char firstname[] = "Hikmet";
+	char *lastname = "AKGUN";
+	char *memcpyres = ft_memcpy(firstname,lastname,3);
+	printf("ft_memcpy result : %s\n\n\n",memcpyres);
+	char *comin = ft_memmove(firstname,lastname,3);
+	printf("ft_memmove result : %s\n\n\n",comin);
 	return (0);
 }
