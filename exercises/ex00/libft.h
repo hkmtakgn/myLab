@@ -6,7 +6,7 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:54:55 by ha                #+#    #+#             */
-/*   Updated: 2026/12/06 21:39:51 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/06 22:03:47 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ int					ft_isalpha(int n);
 int					ft_isdigit(int n);
 int					ft_isalnum(int n);
 int					ft_isascii(int n);
-int					ft_lstsize(t_list *list);
-void				*ft_memset(void *s, int a, size_t n);
-int					ft_isprint(int n);
+int					ft_lstsize(t_list *lst);
+void				*ft_memset(void *s, int c, size_t n);
+int					ft_isprint(int c);
 size_t				ft_strlen(const char *s);
 void				ft_bzero(void *s, size_t n);
 void				*ft_memcpy(void *dest, const void *src, size_t n);
@@ -38,7 +38,7 @@ int					ft_toupper(int c);
 int					ft_tolower(int c);
 char				*ft_strchr(const char *s, int c);
 char				*ft_strrchr(const char *s, int c);
-int					ft_strncmp(const char s1[], const char s2[], size_t n);
+int					ft_strncmp(const char *s1, const char *s2, size_t n);
 void				*ft_memchr(const void *s, int c, size_t n);
 
 #endif
