@@ -1,27 +1,27 @@
 #include "libft.h"
 #include <stdio.h>
 
-int	main(void)
+int main(void)
 {
-	int		isalpha;
-	int		isdigit;
-	int		isalnum;
-	int		isascii;
-	t_list	dugum1;
-	t_list	*gezgin;
-	t_list	dugum2;
-	t_list	dugum3;
-	int		result;
-	char	name[] = "Hikmet";
-	char	fullName[] = "Hikmet AKGUN";
-	char	*res;
+	int isalpha;
+	int isdigit;
+	int isalnum;
+	int isascii;
+	t_list dugum1;
+	t_list *gezgin;
+	t_list dugum2;
+	t_list dugum3;
+	int result;
+	char name[] = "Hikmet";
+	char fullName[] = "Hikmet AKGUN";
+	char *res;
 
 	isalpha = ft_isalpha(3);
 	isdigit = ft_isdigit(33);
 	isalnum = ft_isalnum(99);
 	isascii = ft_isascii(7);
 	printf("isalpha : %d | isdigit : %d | isalnum : %d | isascii : %d\n",
-		isalpha, isdigit, isalnum, isascii);
+		   isalpha, isdigit, isalnum, isascii);
 	gezgin = &dugum1;
 	gezgin->content = "Merhaba ";
 	gezgin->next = &dugum2;
@@ -35,41 +35,45 @@ int	main(void)
 	printf("\n\n\nft_memset_result : %s\n\n\n", res);
 	printf("ft_isprint result : %d\n\n\n", ft_isprint(31));
 	printf("strlen result : %zu\n\n\n", ft_strlen(fullName));
-	printf("bzero oncesi : %s\n",fullName);
-	ft_bzero(fullName,7);
+	printf("bzero oncesi : %s\n", fullName);
+	ft_bzero(fullName, 7);
 	size_t i;
 	i = 0;
 	printf("bzero sonrasi : ");
 	while (i < sizeof(fullName))
 	{
-		if(fullName[i] == '\0')
+		if (fullName[i] == '\0')
 		{
 			printf("\\0");
 		}
 		else
 		{
-			printf("%c",fullName[i]);
+			printf("%c", fullName[i]);
 		}
 		i++;
 	}
 	printf("\n\n\n");
 	char firstname[] = "Hikmet";
 	char *lastname = "AKGUN";
-	char *memcpyres = ft_memcpy(firstname,lastname,3);
-	printf("ft_memcpy result : %s\n\n\n",memcpyres);
-	char *comin = ft_memmove(firstname,lastname,3);
-	printf("ft_memmove result : %s\n\n\n",comin);
-	printf("ft_strlcpy result : %zu  | %s\n\n\n",ft_strlcpy(firstname,lastname,3),firstname);
-	printf("ft_strlcat result : %zu  | %s\n\n\n",ft_strlcat(firstname,"nasilsin?",9),firstname);
-	printf("ft_toupper result : %d\n\n\n",ft_toupper(99));
-	printf("ft_tolower result : %d\n\n\n",ft_tolower(67));
-	printf("ft_strchr result : %s\n\n\n",ft_strchr(firstname,97));
-	printf("ft_strrchr result : %s\n\n\n",ft_strrchr(firstname,99));
-	printf("ft_strncmp result : %d\n\n\n",ft_strncmp(lastname,firstname,3));
-	printf("ft_memchr result : %p\nlastname A adresi : %p\n\n",ft_memchr(lastname,'A',5),lastname);
-	printf("ft_memchr result : %p\nlastname G adresi : %p\n\n",ft_memchr(lastname,'G',5),lastname+2);
-	printf("ft_memchr result : %p\nlastname N adresi : %p\n\n",ft_memchr(lastname,'N',5),lastname+4);
-	printf("ft_memchr result : %p\n\n\n",ft_memchr(lastname,'F',5));
-	printf("ft_memcmp result : %d\nlastname : %s\nfirstname : %s\n",ft_memcmp(lastname,firstname,2),lastname,firstname);
+	char *memcpyres = ft_memcpy(firstname, lastname, 3);
+	printf("ft_memcpy result : %s\n\n\n", memcpyres);
+	char *comin = ft_memmove(firstname, lastname, 3);
+	printf("ft_memmove result : %s\n\n\n", comin);
+	printf("ft_strlcpy result : %zu  | %s\n\n\n", ft_strlcpy(firstname, lastname, 3), firstname);
+	printf("ft_strlcat result : %zu  | %s\n\n\n", ft_strlcat(firstname, "nasilsin?", 9), firstname);
+	printf("ft_toupper result : %d\n\n\n", ft_toupper(99));
+	printf("ft_tolower result : %d\n\n\n", ft_tolower(67));
+	printf("ft_strchr result : %s\n\n\n", ft_strchr(firstname, 97));
+	printf("ft_strrchr result : %s\n\n\n", ft_strrchr(firstname, 99));
+	printf("ft_strncmp result : %d\n\n\n", ft_strncmp(lastname, firstname, 3));
+	printf("ft_memchr result : %p\nlastname A adresi : %p\n\n", ft_memchr(lastname, 'A', 5), lastname);
+	printf("ft_memchr result : %p\nlastname G adresi : %p\n\n", ft_memchr(lastname, 'G', 5), lastname + 2);
+	printf("ft_memchr result : %p\nlastname N adresi : %p\n\n", ft_memchr(lastname, 'N', 5), lastname + 4);
+	printf("ft_memchr result : %p\n\n\n", ft_memchr(lastname, 'F', 5));
+	printf("ft_memcmp result : %d\nlastname : %s\nfirstname : %s\n\n\n", ft_memcmp(lastname, firstname, 2), lastname, firstname);
+	printf("%s\n", ft_strnstr(lastname, "AKGUN", 5)); // AKGUN
+	printf("%s\n", ft_strnstr(lastname, "GUN", 5));	  // GUN
+	printf("%s\n", ft_strnstr(lastname, "AKG", 3));	  // AKGUN (AKG tam sığıyor)
+	printf("%p\n", ft_strnstr(lastname, "GUN", 4));	  // (nil) → N dışarıda kalıyor
 	return (0);
 }
