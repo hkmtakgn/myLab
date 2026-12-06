@@ -64,6 +64,7 @@ int	main(void)
 	printf("ft_toupper result : %d\n\n\n",ft_toupper(99));
 	printf("ft_tolower result : %d\n\n\n",ft_tolower(67));
 	printf("ft_strchr result : %s\n\n\n",ft_strchr(firstname,97));
-	printf("ft_strchr result : %s\n\n\n",ft_strrchr(firstname,99));
+	printf("ft_strrchr result : %s\n\n\n",ft_strrchr(firstname,99));
+	printf("ft_strncmp result : %d\n\n\n",ft_strncmp(lastname,firstname,3));
 	return (0);
 }
