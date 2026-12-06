@@ -6,13 +6,13 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 19:11:46 by ha                #+#    #+#             */
-/*   Updated: 2026/12/06 19:28:09 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/06 21:15:51 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strncmp(const char s1[], const char s2[], size_t n)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	size_t	i;
 

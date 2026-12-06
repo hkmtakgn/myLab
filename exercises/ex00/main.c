@@ -66,5 +66,9 @@ int	main(void)
 	printf("ft_strchr result : %s\n\n\n",ft_strchr(firstname,97));
 	printf("ft_strrchr result : %s\n\n\n",ft_strrchr(firstname,99));
 	printf("ft_strncmp result : %d\n\n\n",ft_strncmp(lastname,firstname,3));
+	printf("ft_memchr result : %p\nlastname A adresi : %p\n\n",ft_memchr(lastname,'A',5),lastname);
+	printf("ft_memchr result : %p\nlastname G adresi : %p\n\n",ft_memchr(lastname,'G',5),lastname+2);
+	printf("ft_memchr result : %p\nlastname N adresi : %p\n\n",ft_memchr(lastname,'N',5),lastname+4);
+	printf("ft_memchr result : %p\n\n\n",ft_memchr(lastname,'F',5));
 	return (0);
 }
