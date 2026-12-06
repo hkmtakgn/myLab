@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strchr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 18:59:29 by hakgun            #+#    #+#             */
-/*   Updated: 2026/12/05 19:02:15 by hakgun           ###   ########.fr       */
+/*   Updated: 2026/12/06 16:30:54 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,15 +14,17 @@
 
 char	*ft_strchr(const char *s, int c)
 {
+	char cc;
+	cc = c;
 	while (*s)
 	{
-		if (*s == c)
+		if (*s == cc)
 		{
 			return ((char *)s);
 		}
 		s++;
 	}
-	if (c == '\0')
+	if (cc == '\0')
 		return ((char *)s);
 	return (NULL);
 }
