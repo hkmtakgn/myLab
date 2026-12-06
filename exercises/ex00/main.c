@@ -70,5 +70,6 @@ int	main(void)
 	printf("ft_memchr result : %p\nlastname G adresi : %p\n\n",ft_memchr(lastname,'G',5),lastname+2);
 	printf("ft_memchr result : %p\nlastname N adresi : %p\n\n",ft_memchr(lastname,'N',5),lastname+4);
 	printf("ft_memchr result : %p\n\n\n",ft_memchr(lastname,'F',5));
+	printf("ft_memcmp result : %d\nlastname : %s\nfirstname : %s\n",ft_memcmp(lastname,firstname,2),lastname,firstname);
 	return (0);
 }
