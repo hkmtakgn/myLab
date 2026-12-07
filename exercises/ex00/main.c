@@ -71,9 +71,10 @@ int main(void)
 	printf("ft_memchr result : %p\nlastname N adresi : %p\n\n", ft_memchr(lastname, 'N', 5), lastname + 4);
 	printf("ft_memchr result : %p\n\n\n", ft_memchr(lastname, 'F', 5));
 	printf("ft_memcmp result : %d\nlastname : %s\nfirstname : %s\n\n\n", ft_memcmp(lastname, firstname, 2), lastname, firstname);
-	printf("%s\n", ft_strnstr(lastname, "AKGUN", 5)); // AKGUN
-	printf("%s\n", ft_strnstr(lastname, "GUN", 5));	  // GUN
-	printf("%s\n", ft_strnstr(lastname, "AKG", 3));	  // AKGUN (AKG tam sığıyor)
-	printf("%p\n", ft_strnstr(lastname, "GUN", 4));	  // (nil) → N dışarıda kalıyor
+	printf("%s\n", ft_strnstr(lastname, "AKGUN", 5));
+	printf("%s\n", ft_strnstr(lastname, "GUN", 5));
+	printf("%s\n", ft_strnstr(lastname, "AKG", 3));
+	printf("%p\n\n\n", ft_strnstr(lastname, "GUN", 4));
+	printf("ft_atoi result : %d\n\n\n",ft_atoi("   -42MerhabaHikmet"));
 	return (0);
 }
