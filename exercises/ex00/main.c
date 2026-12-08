@@ -76,5 +76,6 @@ int main(void)
 	printf("%s\n", ft_strnstr(lastname, "AKG", 3));
 	printf("%p\n\n\n", ft_strnstr(lastname, "GUN", 4));
 	printf("ft_atoi result : %d\n\n\n",ft_atoi("   -42MerhabaHikmet"));
+	printf("ft_calloc result : %p\n\n\n",ft_calloc(5,sizeof(int)));
 	return (0);
 }
