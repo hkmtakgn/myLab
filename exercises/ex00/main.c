@@ -76,7 +76,24 @@ int main(void)
 	printf("%s\n", ft_strnstr(lastname, "AKG", 3));
 	printf("%p\n\n\n", ft_strnstr(lastname, "GUN", 4));
 	printf("ft_atoi result : %d\n\n\n",ft_atoi("   -42MerhabaHikmet"));
-	printf("ft_strdup result : %s\n\n\n",ft_strdup(const char *s));
-	printf("ft_calloc result : %p\n\n\n",ft_calloc(5,sizeof(int)));
+	char *strdupRes = ft_strdup("Hikmet");
+	void *address = ft_calloc(5,sizeof(int));
+	printf("strdup result : %s\n\n\n",strdupRes);
+	printf("ft_calloc_address result : %p\n\n\n",address);
+	free(strdupRes);
+	free(address);
+	char *subRes;
+	subRes = ft_substr("Hikmet AKGUN", 7, 3);
+	printf("ft_substr(\"Hikmet AKGUN\", 7, 3)   : \"%s\"  (beklenen: \"AKG\")\n", subRes);
+	free(subRes);
+	subRes = ft_substr("Hikmet AKGUN", 7, 100);
+	printf("ft_substr(\"Hikmet AKGUN\", 7, 100) : \"%s\"  (beklenen: \"AKGUN\")\n", subRes);
+	free(subRes);
+	subRes = ft_substr("Hikmet AKGUN", 0, 6);
+	printf("ft_substr(\"Hikmet AKGUN\", 0, 6)   : \"%s\"  (beklenen: \"Hikmet\")\n", subRes);
+	free(subRes);
+	subRes = ft_substr("Hikmet", 10, 3);
+	printf("ft_substr(\"Hikmet\", 10, 3)        : \"%s\"  (beklenen: \"\")\n\n\n", subRes);
+	free(subRes);
 	return (0);
 }
