@@ -6,7 +6,7 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 19:54:55 by ha                #+#    #+#             */
-/*   Updated: 2026/12/08 20:10:28 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/08 21:22:12 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,6 @@ int					ft_atoi(const char *nptr);
 void				*ft_calloc(size_t nmemb, size_t size);
 char				*ft_strdup(const char *s);
 char				*ft_substr(char const *s, unsigned int start, size_t len);
+char				*ft_strjoin(char const *s1, char const *s2);
 
 #endif

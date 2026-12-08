@@ -95,5 +95,18 @@ int main(void)
 	subRes = ft_substr("Hikmet", 10, 3);
 	printf("ft_substr(\"Hikmet\", 10, 3)        : \"%s\"  (beklenen: \"\")\n\n\n", subRes);
 	free(subRes);
+	char *joinRes;
+	joinRes = ft_strjoin("Hikmet ", "AKGUN");
+	printf("ft_strjoin(\"Hikmet \", \"AKGUN\") : \"%s\"  (beklenen: \"Hikmet AKGUN\")\n", joinRes);
+	free(joinRes);
+	joinRes = ft_strjoin("Hikmet", "AKGUN");
+	printf("ft_strjoin(\"Hikmet\", \"AKGUN\")  : \"%s\"  (beklenen: \"HikmetAKGUN\")\n", joinRes);
+	free(joinRes);
+	joinRes = ft_strjoin("", "AKGUN");
+	printf("ft_strjoin(\"\", \"AKGUN\")        : \"%s\"  (beklenen: \"AKGUN\")\n", joinRes);
+	free(joinRes);
+	joinRes = ft_strjoin("Hikmet", "");
+	printf("ft_strjoin(\"Hikmet\", \"\")       : \"%s\"  (beklenen: \"Hikmet\")\n\n\n", joinRes);
+	free(joinRes);
 	return (0);
 }
