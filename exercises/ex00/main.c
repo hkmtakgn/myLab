@@ -108,5 +108,21 @@ int main(void)
 	joinRes = ft_strjoin("Hikmet", "");
 	printf("ft_strjoin(\"Hikmet\", \"\")       : \"%s\"  (beklenen: \"Hikmet\")\n\n\n", joinRes);
 	free(joinRes);
+	char *trimRes;
+	trimRes = ft_strtrim("xxHikmetxx", "x");
+	printf("ft_strtrim(\"xxHikmetxx\", \"x\")   : \"%s\"  (beklenen: \"Hikmet\")\n", trimRes);
+	free(trimRes);
+	trimRes = ft_strtrim("  Hi kmet  ", " ");
+	printf("ft_strtrim(\"  Hi kmet  \", \" \")  : \"%s\"  (beklenen: \"Hi kmet\")\n", trimRes);
+	free(trimRes);
+	trimRes = ft_strtrim("-+-Hikmet+-", "+-");
+	printf("ft_strtrim(\"-+-Hikmet+-\", \"+-\") : \"%s\"  (beklenen: \"Hikmet\")\n", trimRes);
+	free(trimRes);
+	trimRes = ft_strtrim("xxxx", "x");
+	printf("ft_strtrim(\"xxxx\", \"x\")         : \"%s\"  (beklenen: \"\")\n", trimRes);
+	free(trimRes);
+	trimRes = ft_strtrim("", "x");
+	printf("ft_strtrim(\"\", \"x\")             : \"%s\"  (beklenen: \"\")\n\n\n", trimRes);
+	free(trimRes);
 	return (0);
 }
