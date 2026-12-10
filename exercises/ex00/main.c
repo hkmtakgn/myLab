@@ -53,7 +53,7 @@ int main(void)
 		i++;
 	}
 	printf("\n\n\n");
-	char firstname[] = "Hikmet";
+	char firstname[20] = "Hikmet";
 	char *lastname = "AKGUN";
 	char *memcpyres = ft_memcpy(firstname, lastname, 3);
 	printf("ft_memcpy result : %s\n\n\n", memcpyres);
@@ -124,5 +124,62 @@ int main(void)
 	trimRes = ft_strtrim("", "x");
 	printf("ft_strtrim(\"\", \"x\")             : \"%s\"  (beklenen: \"\")\n\n\n", trimRes);
 	free(trimRes);
+	char **splitRes;
+	int k;
+	splitRes = ft_split("  Merhaba   Hikmet  nasilsin ", ' ');
+	printf("ft_split(\"  Merhaba   Hikmet  nasilsin \", ' ') :");
+	k = 0;
+	while (splitRes[k])
+	{
+		printf(" \"%s\"", splitRes[k]);
+		free(splitRes[k]);
+		k++;
+	}
+	printf(" NULL  (beklenen: \"Merhaba\" \"Hikmet\" \"nasilsin\" NULL)\n");
+	free(splitRes);
+	splitRes = ft_split("a,b,,c", ',');
+	printf("ft_split(\"a,b,,c\", ',')                         :");
+	k = 0;
+	while (splitRes[k])
+	{
+		printf(" \"%s\"", splitRes[k]);
+		free(splitRes[k]);
+		k++;
+	}
+	printf(" NULL  (beklenen: \"a\" \"b\" \"c\" NULL)\n");
+	free(splitRes);
+	splitRes = ft_split("Hikmet", ' ');
+	printf("ft_split(\"Hikmet\", ' ')                         :");
+	k = 0;
+	while (splitRes[k])
+	{
+		printf(" \"%s\"", splitRes[k]);
+		free(splitRes[k]);
+		k++;
+	}
+	printf(" NULL  (beklenen: \"Hikmet\" NULL)\n");
+	free(splitRes);
+	splitRes = ft_split("     ", ' ');
+	printf("ft_split(\"     \", ' ')                          :");
+	k = 0;
+	while (splitRes[k])
+	{
+		printf(" \"%s\"", splitRes[k]);
+		free(splitRes[k]);
+		k++;
+	}
+	printf(" NULL  (beklenen: NULL)\n");
+	free(splitRes);
+	splitRes = ft_split("", ' ');
+	printf("ft_split(\"\", ' ')                               :");
+	k = 0;
+	while (splitRes[k])
+	{
+		printf(" \"%s\"", splitRes[k]);
+		free(splitRes[k]);
+		k++;
+	}
+	printf(" NULL  (beklenen: NULL)\n\n\n");
+	free(splitRes);
 	return (0);
 }
