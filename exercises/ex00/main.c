@@ -30,6 +30,12 @@ char isdigitMi (unsigned i,char c)
 	return ('N');
 }
 
+void	ft_tolower_h(unsigned int i,char *c)
+{
+	(void) i;
+	*c = *c + 32;
+}
+
 int main(void)
 {
 	int isalpha;
@@ -251,5 +257,11 @@ int main(void)
 	mapiRes = ft_strmapi("H1KM3T", isdigitMi);
 	printf("ft_strmapi(\"H1KM3T\", isdigitMi)            : \"%s\"  (beklenen: \"NYNNYN\")\n\n\n", mapiRes);
 	free(mapiRes);
+	// ----------------------------------
+
+	char hiko[] = "Hikmet AKGUN";
+	ft_striteri(hiko,ft_tolower_h);
+	printf("%s\n\n\n",hiko);
+// --------------------------------------
 	return (0);
 }
