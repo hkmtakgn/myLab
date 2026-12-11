@@ -249,7 +249,7 @@ int main(void)
 	printf("ft_strmapi(\"Hikmet\", ft_toupper)            : \"%s\"  (beklenen: \"HIKMET\")\n\n\n", mapiRes);
 	free(mapiRes);
 	mapiRes = ft_strmapi("H1KM3T", isdigitMi);
-	printf("ft_strmapi(\"\", isdigitMi)            : \"%s\"  (beklenen: \"NYNNYN\")\n\n\n", mapiRes);
+	printf("ft_strmapi(\"H1KM3T\", isdigitMi)            : \"%s\"  (beklenen: \"NYNNYN\")\n\n\n", mapiRes);
 	free(mapiRes);
 	return (0);
 }
