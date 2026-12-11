@@ -6,13 +6,13 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 05:12:48 by ha                #+#    #+#             */
-/*   Updated: 2026/12/11 03:40:42 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/11 04:08:20 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static size_t	count_len(int n)
+static size_t	count_len(long n)
 {
 	size_t	count;
 

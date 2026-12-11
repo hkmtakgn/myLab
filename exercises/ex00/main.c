@@ -198,7 +198,10 @@ int main(void)
 	printf("ft_itoa(2147483647)  : \"%s\"  (beklenen: \"2147483647\")\n", itoaRes);
 	free(itoaRes);
 	itoaRes = ft_itoa(-2147483648);
-	printf("ft_itoa(-2147483648) : \"%s\"  (beklenen: \"-2147483648\")\n\n\n", itoaRes);
+	printf("ft_itoa(-2147483648) : \"%s\"  (beklenen: \"-2147483648\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(100);
+	printf("ft_itoa(100)         : \"%s\"  (beklenen: \"100\")\n\n\n", itoaRes);
 	free(itoaRes);
 	return (0);
 }
