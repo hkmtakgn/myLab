@@ -1,6 +1,35 @@
 #include "libft.h"
 #include <stdio.h>
 
+char	buyut(unsigned int i, char c)
+{
+	(void)i;
+	if (c >= 'a' && c <= 'z')
+		return (c - 32);
+	return (c);
+}
+
+char	cift_buyut(unsigned int i, char c)
+{
+	if (i % 2 == 0 && c >= 'a' && c <= 'z')
+		return (c - 32);
+	return (c);
+}
+
+char upper (unsigned int i,char c)
+{
+	(void) i;
+	return (ft_toupper(c));
+}
+
+char isdigitMi (unsigned i,char c)
+{
+	(void) i;
+	if (c >= '0' && c <= '9')
+		return ('Y');
+	return ('N');
+}
+
 int main(void)
 {
 	int isalpha;
@@ -203,5 +232,24 @@ int main(void)
 	itoaRes = ft_itoa(100);
 	printf("ft_itoa(100)         : \"%s\"  (beklenen: \"100\")\n\n\n", itoaRes);
 	free(itoaRes);
+	char *mapiRes;
+	mapiRes = ft_strmapi("hikmet", buyut);
+	printf("ft_strmapi(\"hikmet\", buyut)      : \"%s\"  (beklenen: \"HIKMET\")\n", mapiRes);
+	free(mapiRes);
+	mapiRes = ft_strmapi("hikmet", cift_buyut);
+	printf("ft_strmapi(\"hikmet\", cift_buyut) : \"%s\"  (beklenen: \"HiKmEt\")\n", mapiRes);
+	free(mapiRes);
+	mapiRes = ft_strmapi("Hi 42!", buyut);
+	printf("ft_strmapi(\"Hi 42!\", buyut)      : \"%s\"  (beklenen: \"HI 42!\")\n", mapiRes);
+	free(mapiRes);
+	mapiRes = ft_strmapi("", buyut);
+	printf("ft_strmapi(\"\", buyut)            : \"%s\"  (beklenen: \"\")\n\n\n", mapiRes);
+	free(mapiRes);
+	mapiRes = ft_strmapi("Hikmet", upper);
+	printf("ft_strmapi(\"Hikmet\", ft_toupper)            : \"%s\"  (beklenen: \"HIKMET\")\n\n\n", mapiRes);
+	free(mapiRes);
+	mapiRes = ft_strmapi("H1KM3T", isdigitMi);
+	printf("ft_strmapi(\"\", isdigitMi)            : \"%s\"  (beklenen: \"NYNNYN\")\n\n\n", mapiRes);
+	free(mapiRes);
 	return (0);
 }
