@@ -3,45 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 05:12:48 by ha                #+#    #+#             */
-/*   Updated: 2026/12/10 16:58:59 by hakgun           ###   ########.fr       */
+/*   Updated: 2026/12/11 03:40:42 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int split_int (int n)
-{
-	n = n / 10;
-	if (n == 0)
-		return (1);
-	return (n);
-}
-
-char *find_type(char *s,int n)
-{
-	int	i;
-	char *sign;
-
-	i = 0;
-	if (n < 0)
-	{
-		sign = '-';
-		s[i] = sign;
-		i++;
-	}
-	while (n > 9)
-	{
-		s[i] = split_int(n);
-		i++;
-	}
-}
-
 static size_t	count_len(int n)
 {
-	size_t count;
+	size_t	count;
 
 	count = 0;
 	if (n == 0)
@@ -49,7 +22,7 @@ static size_t	count_len(int n)
 		return (1);
 	}
 	if (n < 0)
-		count ++;
+		count++;
 	while (n != 0)
 	{
 		n = n / 10;
@@ -58,14 +31,38 @@ static size_t	count_len(int n)
 	return (count);
 }
 
+static void	write_str(char *str, char sign, long nn, long index)
+{
+	while (index >= 0)
+	{
+		if (nn < 0)
+			nn *= (-1);
+		str[index] = nn % 10 + '0';
+		nn = nn / 10;
+		if (index == 0 && sign == '-')
+			str[index] = sign;
+		index--;
+	}
+}
+
 char	*ft_itoa(int n)
 {
-	size_t len;
-	char *str;
+	size_t	len;
+	char	*str;
+	char	sign;
+	long	index;
+	long	nn;
 
-	len = count_len(n);
-	str = ft_calloc(len + 1,sizeof(char));
+	nn = n;
+	len = count_len(nn);
+	index = len - 1;
+	str = ft_calloc(len + 1, sizeof(char));
 	if (!str)
 		return (NULL);
-	find_type(str,n);
+	if (nn < 0)
+		sign = '-';
+	else
+		sign = '\0';
+	write_str(str, sign, nn, index);
+	return (str);
 }

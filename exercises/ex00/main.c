@@ -181,5 +181,24 @@ int main(void)
 	}
 	printf(" NULL  (beklenen: NULL)\n\n\n");
 	free(splitRes);
+	char *itoaRes;
+	itoaRes = ft_itoa(123);
+	printf("ft_itoa(123)         : \"%s\"  (beklenen: \"123\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(-123);
+	printf("ft_itoa(-123)        : \"%s\"  (beklenen: \"-123\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(0);
+	printf("ft_itoa(0)           : \"%s\"  (beklenen: \"0\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(7);
+	printf("ft_itoa(7)           : \"%s\"  (beklenen: \"7\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(2147483647);
+	printf("ft_itoa(2147483647)  : \"%s\"  (beklenen: \"2147483647\")\n", itoaRes);
+	free(itoaRes);
+	itoaRes = ft_itoa(-2147483648);
+	printf("ft_itoa(-2147483648) : \"%s\"  (beklenen: \"-2147483648\")\n\n\n", itoaRes);
+	free(itoaRes);
 	return (0);
 }
