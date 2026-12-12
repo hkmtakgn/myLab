@@ -266,5 +266,7 @@ int main(void)
 // --------------------------------------
 	ft_putchar_fd('A', 1);
 	ft_putchar_fd('\n', 1);
+// --------------------------------------
+	ft_putstr_fd("Hikmet\n",1);	
 	return (0);
 }
