@@ -278,5 +278,36 @@ int main(void)
 	ft_putchar_fd('\n',1);
 	ft_putnbr_fd(-2147483648,1);
 	ft_putchar_fd('\n',1);
+	// --------------------------------------
+	t_list dugumOne;
+	t_list dugumTwo;
+	t_list *hikmet;
+	hikmet = &dugumOne;
+	t_list *togg;
+	togg = &dugumTwo;
+	hikmet->content = "42KickoffStudent";
+	hikmet->next = togg;
+	hikmet->next->content = "42'den onceki yerim";
+	hikmet->next->next = NULL;
+	while (hikmet != NULL)
+	{
+		ft_putstr_fd(hikmet->content,1);
+		ft_putchar_fd('\n',1);
+		hikmet = hikmet -> next;
+	}
+	// --------------------------------------
+	printf("ft_lstadd_front result : \n");
+	t_list dugumThree;
+	t_list *meslek;
+	meslek = &dugumThree;
+	meslek -> content = "FullStackDeveloper";
+	hikmet = &dugumOne;
+	ft_lstadd_front(&hikmet,meslek);
+	while (hikmet != NULL)
+	{
+		ft_putstr_fd(hikmet->content,1);
+		ft_putchar_fd('\n',1);
+		hikmet = hikmet -> next;
+	}
 	return (0);
 }
