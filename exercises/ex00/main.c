@@ -33,7 +33,8 @@ char isdigitMi (unsigned i,char c)
 void	ft_tolower_h(unsigned int i,char *c)
 {
 	(void) i;
-	*c = *c + 32;
+	if (*c >= 'A' && *c <= 'Z')
+		*c = *c + 32;
 }
 
 int main(void)
@@ -263,5 +264,7 @@ int main(void)
 	ft_striteri(hiko,ft_tolower_h);
 	printf("%s\n\n\n",hiko);
 // --------------------------------------
+	ft_putchar_fd('A', 1);
+	ft_putchar_fd('\n', 1);
 	return (0);
 }

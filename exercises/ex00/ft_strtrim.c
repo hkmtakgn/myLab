@@ -14,8 +14,8 @@
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
-	size_t start;
-	size_t end;
+	size_t	start;
+	size_t	end;
 
 	start = 0;
 	while (s1[start] != '\0' && ft_strchr(set, s1[start]) != NULL)
