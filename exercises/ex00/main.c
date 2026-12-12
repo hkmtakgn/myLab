@@ -262,11 +262,21 @@ int main(void)
 
 	char hiko[] = "Hikmet AKGUN";
 	ft_striteri(hiko,ft_tolower_h);
-	printf("%s\n\n\n",hiko);
+	printf("%s\n---\n-------\n",hiko);
 // --------------------------------------
 	ft_putchar_fd('A', 1);
 	ft_putchar_fd('\n', 1);
 // --------------------------------------
-	ft_putstr_fd("Hikmet\n",1);	
+	ft_putstr_fd("Hikmet\n",1);
+// --------------------------------------
+	ft_putendl_fd("Hikmet",1);
+// --------------------------------------
+	printf("ft_putnbr result : \n");
+	ft_putnbr_fd(123,1);
+	ft_putchar_fd('\n',1);
+	ft_putnbr_fd(-123,1);
+	ft_putchar_fd('\n',1);
+	ft_putnbr_fd(-2147483648,1);
+	ft_putchar_fd('\n',1);
 	return (0);
 }
