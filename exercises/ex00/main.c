@@ -309,5 +309,14 @@ int main(void)
 		ft_putchar_fd('\n',1);
 		hikmet = hikmet -> next;
 	}
+	// --------------------------------------
+	printf("ft_lstlast result : \n");
+	hikmet = &dugumOne;
+	hikmet -> next = &dugumTwo;
+	hikmet -> next -> next = &dugumThree;
+	hikmet -> next -> next -> next = NULL;
+	char *cnvrt_content;
+	cnvrt_content = ft_lstlast(hikmet)->content;
+	printf("%s\n",cnvrt_content);
 	return (0);
 }
