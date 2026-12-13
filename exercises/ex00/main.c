@@ -318,5 +318,55 @@ int main(void)
 	char *cnvrt_content;
 	cnvrt_content = ft_lstlast(hikmet)->content;
 	printf("%s\n",cnvrt_content);
+	// --------------------------------------
+	printf("ft_lstadd_back result : \n");
+	t_list dugumFour;
+	t_list *ekle;
+	ekle = &dugumFour;
+	ekle -> content = "42Graduate";
+	ekle -> next = NULL;
+	hikmet = &dugumOne;
+	ft_lstadd_back(&hikmet,ekle);
+	while (hikmet != NULL)
+	{
+		ft_putstr_fd(hikmet->content,1);
+		ft_putchar_fd('\n',1);
+		hikmet = hikmet -> next;
+	}
+	// --------------------------------------
+	printf("ft_lstadd_back bos liste result : \n");
+	t_list dugumFive;
+	t_list *bosListe;
+	bosListe = NULL;
+	dugumFive.content = "IlkDugum";
+	dugumFive.next = NULL;
+	ft_lstadd_back(&bosListe,&dugumFive);
+	while (bosListe != NULL)
+	{
+		ft_putstr_fd(bosListe->content,1);
+		ft_putchar_fd('\n',1);
+		bosListe = bosListe -> next;
+	}
+	// --------------------------------------
+	// ft_lstdelone free kullandigi icin dugumler malloc ile olusturuldu
+	printf("ft_lstdelone result : \n");
+	t_list *silinecek;
+	t_list *kalan;
+	t_list *gez;
+	silinecek = ft_lstnew(ft_strdup("SilinecekDugum"));
+	kalan = ft_lstnew(ft_strdup("KalanDugum"));
+	silinecek -> next = kalan;
+	ft_lstdelone(silinecek, free);
+	gez = kalan;
+	while (gez != NULL)
+	{
+		ft_putstr_fd(gez->content,1);
+		ft_putchar_fd('\n',1);
+		gez = gez -> next;
+	}
+	ft_lstdelone(NULL, free);
+	ft_lstdelone(kalan, NULL);
+	printf("NULL testleri cokmedi\n");
+	ft_lstdelone(kalan, free);
 	return (0);
 }
