@@ -37,6 +37,24 @@ void	ft_tolower_h(unsigned int i,char *c)
 		*c = *c + 32;
 }
 
+void	yazdir(void *content)
+{
+	ft_putstr_fd(content,1);
+	ft_putchar_fd('\n',1);
+}
+
+void	buyukHarf(void *content)
+{
+	char *s;
+
+	s = content;
+	while (*s)
+	{
+		*s = ft_toupper(*s);
+		s++;
+	}
+}
+
 int main(void)
 {
 	int isalpha;
@@ -392,5 +410,21 @@ int main(void)
 	ft_lstclear(NULL, free);
 	ft_lstclear(&temizle, NULL);
 	printf("NULL testleri cokmedi\n");
+	// --------------------------------------
+	// buyukHarf content'i degistirdigi icin ft_strdup ile yazilabilir kopya alindi
+	printf("ft_lstiter result : \n");
+	t_list *gezilecek;
+	gezilecek = ft_lstnew(ft_strdup("hikmet"));
+	ft_lstadd_back(&gezilecek, ft_lstnew(ft_strdup("akgun")));
+	ft_lstadd_back(&gezilecek, ft_lstnew(ft_strdup("42istanbul")));
+	printf("yazdir ile : \n");
+	ft_lstiter(gezilecek, yazdir);
+	ft_lstiter(gezilecek, buyukHarf);
+	printf("buyukHarf sonrasi : \n");
+	ft_lstiter(gezilecek, yazdir);
+	ft_lstiter(NULL, yazdir);
+	ft_lstiter(gezilecek, NULL);
+	printf("NULL testleri cokmedi\n");
+	ft_lstclear(&gezilecek, free);
 	return (0);
 }

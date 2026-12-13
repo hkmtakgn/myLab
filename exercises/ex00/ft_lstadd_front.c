@@ -6,16 +6,16 @@
 /*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 21:25:36 by ha                #+#    #+#             */
-/*   Updated: 2026/12/12 21:55:42 by ha               ###   ########.fr       */
+/*   Updated: 2026/12/13 19:55:24 by ha               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-void ft_lstadd_front(t_list **lst, t_list *new)
+void	ft_lstadd_front(t_list **lst, t_list *new)
 {
 	if (lst == NULL || new == NULL)
-		return;
-	new -> next = *lst;
+		return ;
+	new->next = *lst;
 	*lst = new;
 }
