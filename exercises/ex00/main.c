@@ -55,6 +55,24 @@ void	buyukHarf(void *content)
 	}
 }
 
+// ft_lstmap icin: orijinale dokunmadan buyuk harfli YENI bir kopya dondurur
+void	*buyukKopya(void *content)
+{
+	char *kopya;
+	int i;
+
+	kopya = ft_strdup(content);
+	if (!kopya)
+		return (NULL);
+	i = 0;
+	while (kopya[i])
+	{
+		kopya[i] = ft_toupper(kopya[i]);
+		i++;
+	}
+	return (kopya);
+}
+
 int main(void)
 {
 	int isalpha;
@@ -426,5 +444,25 @@ int main(void)
 	ft_lstiter(gezilecek, NULL);
 	printf("NULL testleri cokmedi\n");
 	ft_lstclear(&gezilecek, free);
+	// --------------------------------------
+	printf("ft_lstmap result : \n");
+	t_list *orijinal;
+	t_list *yeniListe;
+	orijinal = ft_lstnew(ft_strdup("hikmet"));
+	ft_lstadd_back(&orijinal, ft_lstnew(ft_strdup("akgun")));
+	ft_lstadd_back(&orijinal, ft_lstnew(ft_strdup("42istanbul")));
+	yeniListe = ft_lstmap(orijinal, buyukKopya, free);
+	printf("orijinal liste : \n");
+	ft_lstiter(orijinal, yazdir);
+	printf("yeni liste : \n");
+	ft_lstiter(yeniListe, yazdir);
+	if (ft_lstmap(NULL, buyukKopya, free) == NULL
+		&& ft_lstmap(orijinal, NULL, free) == NULL
+		&& ft_lstmap(orijinal, buyukKopya, NULL) == NULL)
+		printf("NULL testleri : hepsi NULL dondu\n");
+	else
+		printf("NULL testleri : HATA\n");
+	ft_lstclear(&orijinal, free);
+	ft_lstclear(&yeniListe, free);
 	return (0);
 }
