@@ -368,5 +368,29 @@ int main(void)
 	ft_lstdelone(kalan, NULL);
 	printf("NULL testleri cokmedi\n");
 	ft_lstdelone(kalan, free);
+	// --------------------------------------
+	// ft_lstclear de free kullandigi icin dugumler malloc ile olusturuldu
+	printf("ft_lstclear result : \n");
+	t_list *temizle;
+	temizle = ft_lstnew(ft_strdup("Birinci"));
+	ft_lstadd_back(&temizle, ft_lstnew(ft_strdup("Ikinci")));
+	ft_lstadd_back(&temizle, ft_lstnew(ft_strdup("Ucuncu")));
+	printf("silmeden once : \n");
+	gez = temizle;
+	while (gez != NULL)
+	{
+		ft_putstr_fd(gez->content,1);
+		ft_putchar_fd('\n',1);
+		gez = gez -> next;
+	}
+	ft_lstclear(&temizle, free);
+	if (temizle == NULL)
+		printf("silindikten sonra : liste NULL\n");
+	else
+		printf("silindikten sonra : HATA, liste NULL degil\n");
+	ft_lstclear(&temizle, free);
+	ft_lstclear(NULL, free);
+	ft_lstclear(&temizle, NULL);
+	printf("NULL testleri cokmedi\n");
 	return (0);
 }
