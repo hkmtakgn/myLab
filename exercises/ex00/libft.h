@@ -25,7 +25,7 @@ int					ft_isalpha(int n);
 int					ft_isdigit(int n);
 int					ft_isalnum(int n);
 int					ft_isascii(int n);
-int					ft_lstsize(t_list *lst);
+unsigned int		ft_lstsize(t_list *lst);
 void				*ft_memset(void *s, int c, size_t n);
 int					ft_isprint(int c);
 size_t				ft_strlen(const char *s);

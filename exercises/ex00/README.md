@@ -80,16 +80,10 @@ Amaç:
 
 ### Derleme
 
-Klasörün içinde `make` yazınca zorunlu kısmın `.c` dosyaları derlenir ve `libft.a` oluşur.
+Klasörün içinde `make` yazınca bütün `.c` dosyaları (libc, ek fonksiyonlar ve bağlı liste) derlenir ve `libft.a` oluşur.
 
 ```bash
 make
-```
-
-Bağlı liste (bonus) fonksiyonlarını da kütüphaneye eklemek için:
-
-```bash
-make bonus
 ```
 
 Diğer komutlar:
