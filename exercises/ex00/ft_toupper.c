@@ -5,12 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 18:13:45 by hakgun            #+#    #+#             */
-/*   Updated: 2026/12/05 18:27:36 by hakgun           ###   ########.fr       */
+/*   Created: 2026/12/14 14:21:07 by hakgun            #+#    #+#             */
+/*   Updated: 2026/12/14 14:21:08 by hakgun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "libft.h"
 
 int	ft_toupper(int c)
 {

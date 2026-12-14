@@ -5,12 +5,10 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 18:26:55 by hakgun            #+#    #+#             */
-/*   Updated: 2026/12/05 18:31:24 by hakgun           ###   ########.fr       */
+/*   Created: 2026/12/14 14:21:00 by hakgun            #+#    #+#             */
+/*   Updated: 2026/12/14 14:21:02 by hakgun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "libft.h"
 
 int	ft_tolower(int c)
 {

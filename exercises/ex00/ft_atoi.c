@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
+/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 21:54:10 by ha                #+#    #+#             */
-/*   Updated: 2026/12/08 02:14:45 by ha               ###   ########.fr       */
+/*   Created: 2026/12/14 14:16:23 by hakgun            #+#    #+#             */
+/*   Updated: 2026/12/14 14:29:55 by hakgun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_atoi(const char *nptr)
 {
 	size_t	i;
-	int		res;
+	long	res;
 	int		sign;
 
 	i = 0;

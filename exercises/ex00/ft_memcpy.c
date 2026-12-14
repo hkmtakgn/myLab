@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
+/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/05 00:53:26 by ha                #+#    #+#             */
-/*   Updated: 2026/12/05 01:25:18 by ha               ###   ########.fr       */
+/*   Created: 2026/12/14 14:18:38 by hakgun            #+#    #+#             */
+/*   Updated: 2026/12/14 14:29:21 by hakgun           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 	d = dest;
 	s = src;
 	i = 0;
+	if (!dest && !src)
+		return (dest);
 	while (i < n)
 	{
 		d[i] = s[i];
