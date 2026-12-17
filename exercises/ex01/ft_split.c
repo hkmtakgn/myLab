@@ -1,0 +1,71 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_split.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hakgun <hakgun@student.42kocaeli.com.tr    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/14 14:19:19 by hakgun            #+#    #+#             */
+/*   Updated: 2026/12/14 14:19:20 by hakgun           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "libft.h"
+
+static size_t	count_words(char const *s, char c)
+{
+	size_t	i;
+	size_t	count;
+
+	i = 0;
+	count = 0;
+	while (s[i] != '\0')
+	{
+		if (s[i] != c && (i == 0 || s[i - 1] == c))
+			count++;
+		i++;
+	}
+	return (count);
+}
+
+static char	**free_all(char **ss, size_t j)
+{
+	size_t	k;
+
+	k = 0;
+	while (k < j)
+	{
+		free(ss[k]);
+		k++;
+	}
+	free(ss);
+	return (NULL);
+}
+
+char	**ft_split(char const *s, char c)
+{
+	char	**ss;
+	size_t	i;
+	size_t	j;
+	size_t	len;
+
+	ss = ft_calloc(count_words(s, c) + 1, sizeof(char *));
+	if (!ss)
+		return (NULL);
+	i = 0;
+	j = 0;
+	while (j < count_words(s, c))
+	{
+		len = 0;
+		while (s[i] != '\0' && s[i] == c)
+			i++;
+		while (s[i + len] != '\0' && s[i + len] != c)
+			len++;
+		ss[j] = ft_substr(s, i, len);
+		if (!ss[j])
+			return (free_all(ss, j));
+		i += len;
+		j++;
+	}
+	return (ss);
+}
