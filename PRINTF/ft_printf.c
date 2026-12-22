@@ -1,60 +1,22 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_printf.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: ha <ha@student.42.fr>                      +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/20 22:59:08 by ha                #+#    #+#             */
-/*   Updated: 2026/12/21 03:33:22 by ha               ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
+#include <stdarg.h>
+#include <unistd.h>
 
-#include <stdlib.h>
-
-int ft_isalpha(char c)
+int	ft_printf(const char *str,...)
 {
-	if ((c >= 'a' && c <= 'z') || c >= 'A' && c <= 'Z')
-		return (1);
-	return (0);
-}
-
-char ft_itoa(int n)
-{
-	char sign;
-	size_t i;
-	char *newstr;
-
-	sign = NULL;
+	va_list names;
+	va_start(names,str);
+	unsigned long i;
+	unsigned long count;
+	
 	i = 0;
-	if (n < 0)
+	count = 0;
+	while (str[i] != '\0')
 	{
-		sign = '-';
-		n *= (-1);
-		newstr[i] = sign;
+		write(1,&str[i],1);
 		i++;
+		count++;
 	}
-	if (n == 0)
-		i++;
-	if (n < 9)
-	{
-		n %= 10;
-		newstr[i] = n;
-		i++;
-	}
-	while (n > 9)
-	{
-		n /= 10;
-		i++;
-	}
-}
-
-void	ft_printf()
-{
-	char *input_type;
-	char *input_value;
-
-	input_type = "%s";
-	input_value = "Hikmet";
-
+	
+	va_end(names);
+	return (count);
 }
