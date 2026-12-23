@@ -1,10 +1,11 @@
 #include <stdarg.h>
 #include <unistd.h>
+#include <stdio.h>
 
 int	ft_printf(const char *str,...)
 {
-	va_list names;
-	va_start(names,str);
+	va_list args;
+	va_start(args,str);
 	unsigned long i;
 	unsigned long count;
 	
@@ -17,6 +18,12 @@ int	ft_printf(const char *str,...)
 		count++;
 	}
 	
-	va_end(names);
+	va_end(args);
 	return (count);
+}
+
+int main ()
+{
+	printf("%d\n",ft_printf("Hikmet"));
+	return (0);
 }
