@@ -5,7 +5,10 @@
 ```bash
 printf("Merhaba %s, yaşın %d\n", "Hikmet", 25);
 ```
-Ekrana şu çıkar: Merhaba Hikmet, yaşın 25
+Ekrana şu çıkar: 
+```bash
+Merhaba Hikmet, yaşın 25
+```
 
 - Fonksiyonun dönüş değeri de önemli: ekrana kaç karakter bastığını döndürür.
 
@@ -13,7 +16,10 @@ Ekrana şu çıkar: Merhaba Hikmet, yaşın 25
 printf("Merhaba");
 printf("%s %s %d", "a", "b", 5);
 ```
-- İlk çağrıda 1 argüman var, ikincisinde 4 argüman var. Normal bir C fonksiyonunu int topla(int a, int b) diye yazarken kaç parametre alacağını baştan söylersin. printf ise "kaç tane geleceğini bilmiyorum" diyebilmek zorunda. Bunun için C'de özel bir araç var: variadic fonksiyonlar, yani ... ve <stdarg.h>
+- İlk çağrıda 1 argüman var, ikincisinde 4 argüman var. Normal bir C fonksiyonunu int topla(int a, int b) diye yazarken kaç parametre alacağını baştan söylersin. printf ise "kaç tane geleceğini bilmiyorum" diyebilmek zorunda. Bunun için C'de özel bir araç var: 
+```bash
+variadic fonksiyonlar, yani ... ve <stdarg.h>
+```
 
 >### Her çağrıda bulunan şey tırnak içindeki yazının kendisi. Buna format string (biçim yazısı) diyoruz.Örneğin:
 
@@ -45,7 +51,11 @@ int	ft_printf(const char *str, ...)
 Ama üç nokta tek başına yetmez. Fonksiyonun içine girdiğinde o fazladan gelen değerlere bir isimle ulaşamazsın, çünkü isimleri yok. Onları okumak için <stdarg.h> kütüphanesindeki araçlar lazım. 
 ---
 # va_list
-Fonksiyona 3 argüman geldi diyelim: "%s %d", "Hikmet", 25. İlk argümana str ismiyle ulaşırsın. "Hikmet" ile 25'in ise ismi yok.
+Fonksiyona 3 argüman geldi diyelim: 
+```bash
+"%s %d", "Hikmet", 25
+```
+İlk argümana str ismiyle ulaşırsın. "Hikmet" ile 25'in ise ismi yok.
 
 Bunları okumak için bir okuyucu tanımlarız. Bu okuyucu, fazladan gelen argümanların listesinin başında durur. Her "sıradakini ver" dediğinde bir sonrakine geçer. Tıpkı kitapta parmağını satırın üstünde ilerletmek gibi.
 
@@ -72,12 +82,13 @@ va_end(args);
 
 #### printf kaç karakter bastığını döndürür. O yüzden döngüde bir sayaç tutacağız: her karakter basıldığında bir artacak, sonunda return (0) yerine bu sayacı döndüreceğiz.
 
-### % görünce ne yapmalı?
+>### % görünce ne yapmalı?
 
 Döngüde her turda karakter % mi diye bakacağız:
 
-% değilse: şu an yaptığın gibi bas.
-% ise: yazdırma. Hemen sonraki karaktere (str[i + 1]) bak, o hangi belirleyici olduğunu söyler (c, s, d...). İşini yap, sonra iki karakteri birden atla (% ve harf). Atlamazsan c harfi de ekrana basılır.
+- % değilse: şu an yaptığın gibi bas.
+- % ise: yazdırma. Hemen sonraki karaktere (str[i + 1]) bak, o hangi belirleyici olduğunu söyler (c, s, d...).
+- İşini yap, sonra iki karakteri birden atla (% ve harf). Atlamazsan c harfi de ekrana basılır.
 
 ```bash
 va_arg(names, int)
