@@ -2,12 +2,35 @@
 #include <unistd.h>
 #include <stdio.h>
 
+void ctrlc (va_list args,int *count)
+{
+	char chr = va_arg(args,int);
+	write(1,&chr,1);
+	(*count)++;
+}
+
+void ctrls (va_list args,int *count)
+{
+	int j;
+	char *scnd_str = va_arg(args,char *);
+
+	j = 0;
+	if (scnd_str == NULL)
+		scnd_str = "(null)";
+	while (scnd_str[j] != '\0')
+	{
+		write(1,&scnd_str[j],1);
+		(*count)++;
+		j++;
+	}
+}
+
 int ft_printf(const char *str, ...)
 {
-	va_list args;
+	va_list	args;
 	va_start(args, str);
-	unsigned long i;
-	unsigned long count;
+	int	i;
+	int	count;
 
 	i = 0;
 	count = 0;
@@ -17,11 +40,18 @@ int ft_printf(const char *str, ...)
 		{
 			if (str[i + 1] == 'c')
 			{
-				char chr = va_arg(args,int);
-				write(1,&chr,1);
-				i += 2;
+				ctrlc(args,&count);
+			}
+			if (str[i + 1] == 's')
+			{
+				ctrls(args,&count);
+			}
+			if (str[i + 1] == '%')
+			{
+				write(1,&str[i + 1],1);
 				count++;
 			}
+			i += 2;
 		}
 		else
 		{
@@ -37,6 +67,6 @@ int ft_printf(const char *str, ...)
 
 int main()
 {
-	printf("\n%d\n", ft_printf("Hikmet"));
+	printf("\n%d\n", ft_printf("%s",NULL));
 	return (0);
 }
