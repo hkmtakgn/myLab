@@ -38,7 +38,12 @@ int ft_printf(const char *str, ...)
 	{
 		if (str[i] == '%')
 		{
-			if (str[i + 1] == 'c')
+			if (str[i + 1] == '\0')
+			{
+				va_end(args);
+				return (-1);
+			}
+				if (str[i + 1] == 'c')
 			{
 				ctrlc(args,&count);
 			}

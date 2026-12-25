@@ -13,20 +13,21 @@ Kullanıcı 42 projelerini (LIBFT, PRINTF) sıfırdan öğrenerek yazıyor. Ama�
 - Norm hatalarını geliştirme sırasında sayma. Sadece kullanıcı isterse ya da fonksiyon bittiğinde kontrol et.
 - Hataları bulunca doğrudan çözümü söyleme, önce kullanıcıya nerede olduğunu düşündür.
 
-## Kaldığımız yer: PRINTF/ft_printf.c (2026-12-23)
+## Kaldığımız yer: PRINTF/ft_printf.c (2026-12-25)
 
-Yapılanlar:
-- `int ft_printf(const char *str, ...)` imzası, `<stdarg.h>` ve `<unistd.h>`
-- `va_list names; va_start(names, str);` ve döngüden sonra `va_end(names);`
-- `str` üzerinde gezen while döngüsü, her karakteri `write(1, &str[i], 1)` ile basıyor
-- `count` 0'dan başlıyor, her basılan karakterde artıyor, `return (count)`
+Yapılanlar (hepsi kopyada test edildi, doğru çalışıyor):
+- `int ft_printf(const char *str, ...)`, `va_list args`, `va_start`, sonda `va_end`
+- Ana while döngüsü: `%` değilse `write` ile bas, `i++`, `count++`; `%` ise belirleyiciye bak, `i += 2`
+- `%c` için `ctrlc(va_list, int *count)`, `%s` için `ctrls(va_list, int *count)` (NULL ise "(null)", yerel `j`), `%%` ana fonksiyonda
+- Sayaç pointer ile taşınıyor: `(*count)++` (parantez şart, `*count++` pointer'ı kaydırır)
+- Uç durum: `%`'den sonra `'\0'` varsa `va_end(args); return (-1);` (çöp okumayı önler; gerçek printf hiçbir şey basmaz, biz önceden `abc` basılmış olabilir, bilerek kabul edildi)
 
-Sıradaki görev (kullanıcı henüz yazmadı):
-- Döngüye `if (str[i] == '%')` / `else` yapısı kur.
-- `if` içinde şimdilik sadece `%c`: `va_arg(names, int)` ile değeri al (neden int: `...` ile gelen küçük tipler int'e yükselir), `char`'a çevirip bas, `count++`, `i += 2`.
-- Test: `ft_printf("a%cb", 'X')` ekrana `aXb` basmalı.
+Sıradaki görev: `%d` / `%i`.
+- Kullanıcıya iki soru soruldu, henüz cevaplamadı: (1) `123 % 10` ve `123 / 10` ne verir, (2) `3`'ü `'3'` karakteri olarak basmak için ne eklenir (`'0'`).
+- Cevaplar doğruysa: sayıyı basamaklarına ayıran ayrı bir yardımcı fonksiyon kur (kod yazmadan, adım adım). Ayrı dikkat: negatif sayı ve `INT_MIN` (`-2147483648`, `-n` taşar), `0`. `va_arg(args, int)`.
+- Sonra: `%u`, `%x/%X`, `%p` (NULL için `(nil)`), her biri ayrı yardımcı fonksiyon.
 
-Sonraki adımlar: `%s` (NULL ise "(null)"), `%%`, `%d/%i` (kendi putnbr/itoa'sı gerekir), `%u`, `%x/%X`, `%p`. Sonra belirleyici başına yardımcı fonksiyonlara böl.
+Açık konular (sonraya): `va_list`'i değer olarak geçirmek bu makinede çalışıyor ama taşınabilir değil (pointer ile geçirmek daha doğru); Norm (fonksiyon başına 25 satır, 5 değişken, `<stdio.h>` ve `main` teslimde olmayacak); `ft_printf` içinde `%` dalını da ayrı bir `dispatch` fonksiyonuna taşıma fikri; test için `PRINTF/test.c` ve `PRINTF/a.out` teslimden önce silinecek.
 
 ## LIBFT notları
 
