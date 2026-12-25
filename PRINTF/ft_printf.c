@@ -25,6 +25,31 @@ void ctrls(va_list args, int *count)
 	}
 }
 
+void ctrld(va_list args, int *count)
+{
+	long n;
+	int sign;
+	int step;
+	char c;
+
+	n = va_arg(args, int);
+	sign = -1;
+	step = 0;
+	if (n == 0)
+	{
+		(*count)++;
+		step++;
+	}
+	while (n > 9)
+	{
+		n /= 10;
+		(*count)++;
+		step++;
+	}
+	c = (n %= 10) + '0';
+	write(1,&c,1); // Devam edilecek...
+}
+
 int ft_printf(const char *str, ...)
 {
 	va_list args;
@@ -44,13 +69,11 @@ int ft_printf(const char *str, ...)
 				return (-1);
 			}
 			if (str[i + 1] == 'c')
-			{
 				ctrlc(args, &count);
-			}
 			if (str[i + 1] == 's')
-			{
 				ctrls(args, &count);
-			}
+			if (str[i + 1] == 'd')
+				ctrld(args, &count);
 			if (str[i + 1] == '%')
 			{
 				write(1, &str[i + 1], 1);
