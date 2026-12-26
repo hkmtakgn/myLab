@@ -1,6 +1,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <stdio.h>
+
 void division (long d,int *count)
 {
 	char cd;
@@ -51,34 +52,28 @@ void ctrld(va_list args, int *count)
 	division(d,count);
 }
 
-int ft_printf(const char *str, ...)
+int generall_controller(va_list args, const char *str,int *count)
 {
-	va_list args;
-	va_start(args, str);
 	int i;
-	int count;
-
 	i = 0;
-	count = 0;
 	while (str[i] != '\0')
 	{
 		if (str[i] == '%')
 		{
 			if (str[i + 1] == '\0')
 			{
-				va_end(args);
 				return (-1);
 			}
 			if (str[i + 1] == 'c')
-				ctrlc(args, &count);
+				ctrlc(args, count);
 			if (str[i + 1] == 's')
-				ctrls(args, &count);
+				ctrls(args, count);
 			if (str[i + 1] == 'd' || str[i + 1] == 'i')
-				ctrld(args, &count);
+				ctrld(args, count);
 			if (str[i + 1] == '%')
 			{
 				write(1, &str[i + 1], 1);
-				count++;
+				(*count)++;
 			}
 			i += 2;
 		}
@@ -86,10 +81,24 @@ int ft_printf(const char *str, ...)
 		{
 			write(1, &str[i], 1);
 			i++;
-			count++;
+			(*count)++;
 		}
 	}
+	return (0);
+}
 
+int ft_printf(const char *str, ...)
+{
+	va_list args;
+	va_start(args, str);
+	int count;
+
+	count = 0;
+	if (generall_controller(args,str,&count) == -1)
+	{
+		va_end(args);
+		return (-1);
+	}
 	va_end(args);
 	return (count);
 }
@@ -97,5 +106,11 @@ int ft_printf(const char *str, ...)
 int main()
 {
 	printf("\n%d\n", ft_printf("%s", NULL));
+	printf("\n%d\n", ft_printf("%s", "Hikmet"));
+	printf("\n%d\n", ft_printf("%s", "Hikmet AKGUN"));
+	printf("\n%d\n", ft_printf("%s", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%s", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%%s", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%s%", "Hikmet\0AKGUN"));
 	return (0);
 }
