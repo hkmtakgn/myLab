@@ -112,5 +112,7 @@ int main()
 	printf("\n%d\n", ft_printf("%%s", "Hikmet\0AKGUN"));
 	printf("\n%d\n", ft_printf("%%%s", "Hikmet\0AKGUN"));
 	printf("\n%d\n", ft_printf("%%s%", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%%", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%", "Hikmet\0AKGUN"));
 	return (0);
 }
