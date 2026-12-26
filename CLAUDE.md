@@ -13,7 +13,7 @@ Kullanıcı 42 projelerini (LIBFT, PRINTF) sıfırdan öğrenerek yazıyor. Ama�
 - Norm hatalarını geliştirme sırasında sayma. Sadece kullanıcı isterse ya da fonksiyon bittiğinde kontrol et.
 - Hataları bulunca doğrudan çözümü söyleme, önce kullanıcıya nerede olduğunu düşündür.
 
-## Kaldığımız yer: PRINTF/ft_printf.c (2026-12-25)
+## Kaldığımız yer: PRINTF/ft_printf.c (2026-12-26)
 
 Yapılanlar (hepsi kopyada test edildi, doğru çalışıyor):
 - `int ft_printf(const char *str, ...)`, `va_list args`, `va_start`, sonda `va_end`
@@ -22,10 +22,10 @@ Yapılanlar (hepsi kopyada test edildi, doğru çalışıyor):
 - Sayaç pointer ile taşınıyor: `(*count)++` (parantez şart, `*count++` pointer'ı kaydırır)
 - Uç durum: `%`'den sonra `'\0'` varsa `va_end(args); return (-1);` (çöp okumayı önler; gerçek printf hiçbir şey basmaz, biz önceden `abc` basılmış olabilir, bilerek kabul edildi)
 
-Sıradaki görev: `%d` / `%i`.
-- Kullanıcıya iki soru soruldu, henüz cevaplamadı: (1) `123 % 10` ve `123 / 10` ne verir, (2) `3`'ü `'3'` karakteri olarak basmak için ne eklenir (`'0'`).
-- Cevaplar doğruysa: sayıyı basamaklarına ayıran ayrı bir yardımcı fonksiyon kur (kod yazmadan, adım adım). Ayrı dikkat: negatif sayı ve `INT_MIN` (`-2147483648`, `-n` taşar), `0`. `va_arg(args, int)`.
-- Sonra: `%u`, `%x/%X`, `%p` (NULL için `(nil)`), her biri ayrı yardımcı fonksiyon.
+- `%d` / `%i` (2026-12-26 bitti, kopyada test edildi): `ctrld(va_list, int *count)` sayıyı `long d`'ye okur, negatifse `'-'` basar + sayar + `d = -d` (`long` sayesinde `INT_MIN` taşmaz), sonra `division(long d, int *count)` çağırır. `division` recursive: `if (d > 9) division(d / 10, count);` sonra `(d % 10) + '0'` basar ve sayar. Sıfır ayrı kontrol gerektirmiyor. Dispatch: `'d' || 'i'`.
+- Kullanıcı ilk başta `ctrld` içinde `while` döngüsüyle çözmeye çalıştı, recursion'ın neden `if` ile ve değerle (`long d`, pointer değil) olması gerektiği adım adım konuşuldu. Değerlendirmede bunu açıklayabilmeli.
+
+Sıradaki görev: `%u`, sonra `%x/%X`, `%p` (NULL için `(nil)`), her biri ayrı yardımcı fonksiyon. `%u` için `division` yeniden kullanılabilir mi, kullanıcıya düşündür.
 
 Açık konular (sonraya): `va_list`'i değer olarak geçirmek bu makinede çalışıyor ama taşınabilir değil (pointer ile geçirmek daha doğru); Norm (fonksiyon başına 25 satır, 5 değişken, `<stdio.h>` ve `main` teslimde olmayacak); `ft_printf` içinde `%` dalını da ayrı bir `dispatch` fonksiyonuna taşıma fikri; test için `PRINTF/test.c` ve `PRINTF/a.out` teslimden önce silinecek.
 

@@ -1,6 +1,15 @@
 #include <stdarg.h>
 #include <unistd.h>
 #include <stdio.h>
+void division (long d,int *count)
+{
+	char cd;
+	if (d > 9)
+		division(d/10,count);
+	cd = (d % 10) + '0';
+	write(1,&cd,1);
+	(*count)++;
+}
 
 void ctrlc(va_list args, int *count)
 {
@@ -27,27 +36,19 @@ void ctrls(va_list args, int *count)
 
 void ctrld(va_list args, int *count)
 {
-	long n;
-	int sign;
-	int step;
-	char c;
+	long d;
 
-	n = va_arg(args, int);
-	sign = -1;
-	step = 0;
-	if (n == 0)
+	d = va_arg(args,int);
+	if (d < 0)
 	{
+		char sign;
+
+		sign = '-';
+		write(1,&sign,1);
+		d = -d;
 		(*count)++;
-		step++;
 	}
-	while (n > 9)
-	{
-		n /= 10;
-		(*count)++;
-		step++;
-	}
-	c = (n %= 10) + '0';
-	write(1,&c,1); // Devam edilecek...
+	division(d,count);
 }
 
 int ft_printf(const char *str, ...)
@@ -72,7 +73,7 @@ int ft_printf(const char *str, ...)
 				ctrlc(args, &count);
 			if (str[i + 1] == 's')
 				ctrls(args, &count);
-			if (str[i + 1] == 'd')
+			if (str[i + 1] == 'd' || str[i + 1] == 'i')
 				ctrld(args, &count);
 			if (str[i + 1] == '%')
 			{
